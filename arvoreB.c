@@ -1,38 +1,11 @@
+/*Source da árvore B, com a estrutura composta*/
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include "arvoreB.h"
 
-int contador = 0;
-
-typedef struct no {
-  int total;
-  int *chaves;
-  struct no **filhos;
-  struct no *pai;
-} No;
-
-typedef struct arvoreB {
-  No *raiz;
-  int ordem;
-} ArvoreB;
-
-ArvoreB *criaArvore(int);
-No *criaNo(ArvoreB *);
-int pesquisaBinaria(No *, int);
-No *localizaNo(ArvoreB *, int);
-void adicionaChaveNo(No *, No *, int);
-int transbordo(ArvoreB *, No *);
-No *divideNo(ArvoreB *, No *);
-void adicionaChaveRecursivo(ArvoreB *, No *, No *, int);
-void adicionaChave(ArvoreB *, int);
-
-ArvoreB *criaArvore(int ordem) {
-  ArvoreB *a = malloc(sizeof(ArvoreB));
-  a->ordem = ordem;
-  a->raiz = criaNo(a);
-
-  return a;
-}
+int contadorComp = 0;
+int contadorSplit = 0;
 
 No *criaNo(ArvoreB *arvore) {
   int max = arvore->ordem * 2;
@@ -50,11 +23,18 @@ No *criaNo(ArvoreB *arvore) {
   return no;
 }
 
+ArvoreB *criaArvore(int ordem) {
+  ArvoreB *a = malloc(sizeof(ArvoreB));
+  a->ordem = ordem;
+  a->raiz = criaNo(a);
+  return a;
+}
+
 int pesquisaBinaria(No *no, int chave) {
   int inicio = 0, fim = no->total - 1, meio;
 
   while (inicio <= fim) {
-    contador++;
+    contadorComp++;
 
     meio = (inicio + fim) / 2;
 
@@ -73,12 +53,12 @@ No *localizaNo(ArvoreB *arvore, int chave) {
   No *no = arvore->raiz;
 
   while (no != NULL) {
-    contador++;
-
+    contadorComp++;
+    
     int i = pesquisaBinaria(no, chave);
 
-    if (no->filhos[i] == NULL)
-      return no; // encontrou nó
+    if (no->filhos[i] == NULL){
+      return no;} // encontrou nó
     else
       no = no->filhos[i];
   }
@@ -89,7 +69,7 @@ No *localizaNo(ArvoreB *arvore, int chave) {
 void adicionaChaveNo(No *no, No *novo, int chave) {
   int i = pesquisaBinaria(no, chave);
 
-  contador++;
+  contadorComp++;
 
   for (int j = no->total - 1; j >= i; j--) {
     no->chaves[j + 1] = no->chaves[j];
@@ -103,8 +83,7 @@ void adicionaChaveNo(No *no, No *novo, int chave) {
 }
 
 int transbordo(ArvoreB *arvore, No *no) {
-  contador++;
-
+  contadorSplit++;
   return no->total > arvore->ordem * 2;
 }
 
@@ -113,7 +92,7 @@ No *divideNo(ArvoreB *arvore, No *no) {
   No *novo = criaNo(arvore);
   novo->pai = no->pai;
 
-  contador++;
+  contadorSplit++;
 
   for (int i = meio + 1; i < no->total; i++) {
     novo->filhos[novo->total] = no->filhos[i];
@@ -132,17 +111,15 @@ No *divideNo(ArvoreB *arvore, No *no) {
 }
 
 void adicionaChaveRecursivo(ArvoreB *arvore, No *no, No *novo, int chave) {
-  contador++;
-
   adicionaChaveNo(no, novo, chave);
 
   if (transbordo(arvore, no)) {
+    contadorComp++;
     int promovido = no->chaves[arvore->ordem];
     No *novo = divideNo(arvore, no);
 
     if (no->pai == NULL) {
-      contador++;
-
+      contadorComp++;
       No *pai = criaNo(arvore);
       pai->filhos[0] = no;
       adicionaChaveNo(pai, novo, promovido);
@@ -159,29 +136,4 @@ void adicionaChave(ArvoreB *arvore, int chave) {
   No *no = localizaNo(arvore, chave);
 
   adicionaChaveRecursivo(arvore, no, NULL, chave);
-}
-
-int main() {
-  FILE *output;
-  output = fopen("output.txt", "w");
-  srand(time(NULL));
-
-  ArvoreB *arvore = criaArvore(1);
-  int qtdElementos;
-
-  printf("Digite a quantidade de elementos para os proximos 10 testes:\n");
-  scanf("%d", &qtdElementos);
-
-  for (int param = 0; param < 10; param++) {
-    contador = 0;
-
-    for (int i = 0; i < qtdElementos; i++) {
-      adicionaChave(arvore, rand() % 10000);
-    }
-
-    fprintf(output, "Numero de operacoes COM %d ELEMENTOS: %d\nTeste %d\n",
-            qtdElementos, contador, param+1);
-  }
-  fclose(output);
-  return 0;
 }
