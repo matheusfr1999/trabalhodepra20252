@@ -154,12 +154,12 @@ void avlBalance(AvlTree *avlTree, AvlNode *avlNode)
       avlCounter++;
       if (bf(avlNode->left) > 0)
       {
-        printf("srr(%d)\n", avlNode->value);
+        // printf("srr(%d)\n", avlNode->value);
         srr(avlTree, avlNode);
       }
       else
       {
-        printf("drr(%d)\n", avlNode->value);
+        // printf("drr(%d)\n", avlNode->value);
         drr(avlTree, avlNode);
       }
     }
@@ -171,12 +171,12 @@ void avlBalance(AvlTree *avlTree, AvlNode *avlNode)
         avlCounter++;
         if (bf(avlNode->right) < 0)
         {
-          printf("slr(%d)\n", avlNode->value);
+          // printf("slr(%d)\n", avlNode->value);
           slr(avlTree, avlNode);
         }
         else
         {
-          printf("dlr(%d)\n", avlNode->value);
+          // printf("dlr(%d)\n", avlNode->value);
           dlr(avlTree, avlNode);
         }
       }
