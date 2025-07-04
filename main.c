@@ -4,6 +4,7 @@
 #include <time.h>
 #include "arvoreB.h"
 #include "arvore_rb.h"
+#include "avl_tree.h"
 
 int main() {
   FILE *output;
@@ -26,7 +27,8 @@ int main() {
   }
   printf("Numero de operacoes B COM ELEMENTOS: %d\nSplits: %d\n", contadorComp, contadorSplit);   
   printf("Numero de operacoes RB COM ELEMENTOS: %d\nRotacoes: %d\n", contadorCompRB, contadorRotacao);  
-
+  printf("Numero de operacoes AVL COM ELEMENTOS: %d", avlCounter);  
+  
   fclose(output);
   return 0;
 }

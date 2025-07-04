@@ -31,5 +31,10 @@ NoRB* localizar(ArvoreRB* ArvoreRB, int valor);
 void balancear(ArvoreRB*, NoRB*);
 void rotacionarEsquerda(ArvoreRB*, NoRB*);
 void rotacionarDireita(ArvoreRB*, NoRB*);
+void remover(ArvoreRB* arvore, int valor);
+void balancearRemocao(ArvoreRB* arvore, NoRB* x);
+void transplantar(ArvoreRB* arvore, NoRB* u, NoRB* v);
+NoRB* minimo(ArvoreRB* arvore, NoRB* no);
+
 
 #endif
