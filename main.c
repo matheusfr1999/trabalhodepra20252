@@ -97,20 +97,4 @@ int main()
 
     criarCsv(InsertMatrix, DATA_GROUPS_SIZE, "Relatório Adições.csv");
     criarCsv(RemoveMatrix, DATA_GROUPS_SIZE, "Relatório Remoções.csv");
-=======
-#include "arvoreB.h"
-#include "arvore_rb.h"
-#include "avl_tree.h"
-
-int main() {
-  FILE *output;
-  output = fopen("output.txt", "w");
-  if (output == NULL) printf("ERRO!!!!!!!!!");
-  srand(time(NULL));
-  
-  ArvoreB *arvoreB1 = criaArvore(1);
-  ArvoreB *arvoreB5 = criaArvore(5);
-  ArvoreB *arvoreB10 = criaArvore(10);
-  ArvoreRB *arvoreRB = criar();
-  int qtdElementos;
-
+  }
