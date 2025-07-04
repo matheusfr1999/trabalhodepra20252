@@ -3,11 +3,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include "arvoreB.h"
-//#include "arvoreRB.h"
-
-void printador(contA, contB){
-  printf("Numero de operacoes COM ELEMENTOS: %d\nSplits: %d\n", contA, contB);
-}
+#include "arvore_rb.h"
 
 int main() {
   FILE *output;
@@ -18,16 +14,19 @@ int main() {
   ArvoreB *arvoreB1 = criaArvore(1);
   ArvoreB *arvoreB5 = criaArvore(5);
   ArvoreB *arvoreB10 = criaArvore(10);
+  ArvoreRB *arvoreRB = criar();
   int qtdElementos;
 
   printf("Digite a quantidade de elementos para os proximos 10 testes:\n");
   scanf("%d", &qtdElementos);
   
   for (int i = 0; i < qtdElementos; i++) {
+    adicionar(arvoreRB, rand() % 10000);
     adicionaChave(arvoreB1, rand() % 10000);
   }
-  printador(contadorComp, contadorSplit);    
-    
+  printf("Numero de operacoes B COM ELEMENTOS: %d\nSplits: %d\n", contadorComp, contadorSplit);   
+  printf("Numero de operacoes RB COM ELEMENTOS: %d\nRotacoes: %d\n", contadorCompRB, contadorRotacao);  
+
   fclose(output);
   return 0;
 }
